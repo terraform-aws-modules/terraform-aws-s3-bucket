@@ -510,6 +510,18 @@ variable "attach_cloudtrail_log_delivery_policy" {
   default     = false
 }
 
+variable "cloudtrail_log_delivery_policy_source_arns" {
+  description = "List of CloudTrail trail ARNs which should be allowed to deliver logs to this bucket (aws:SourceArn, wildcards allowed)"
+  type        = list(string)
+  default     = []
+}
+
+variable "cloudtrail_log_delivery_policy_source_accounts" {
+  description = "List of AWS Account IDs whose trails should be allowed to deliver logs to this bucket (aws:SourceAccount)"
+  type        = list(string)
+  default     = []
+}
+
 variable "attach_deny_insecure_transport_policy" {
   description = "Controls if S3 bucket should have deny non-SSL transport policy attached"
   type        = bool

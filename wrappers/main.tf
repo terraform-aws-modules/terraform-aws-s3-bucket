@@ -34,6 +34,8 @@ module "wrapper" {
   bucket                                          = try(each.value.bucket, var.defaults.bucket, null)
   bucket_namespace                                = try(each.value.bucket_namespace, var.defaults.bucket_namespace, null)
   bucket_prefix                                   = try(each.value.bucket_prefix, var.defaults.bucket_prefix, null)
+  cloudtrail_log_delivery_policy_source_accounts  = try(each.value.cloudtrail_log_delivery_policy_source_accounts, var.defaults.cloudtrail_log_delivery_policy_source_accounts, [])
+  cloudtrail_log_delivery_policy_source_arns      = try(each.value.cloudtrail_log_delivery_policy_source_arns, var.defaults.cloudtrail_log_delivery_policy_source_arns, [])
   control_object_ownership                        = try(each.value.control_object_ownership, var.defaults.control_object_ownership, false)
   cors_rule                                       = try(each.value.cors_rule, var.defaults.cors_rule, [])
   create_bucket                                   = try(each.value.create_bucket, var.defaults.create_bucket, true)
