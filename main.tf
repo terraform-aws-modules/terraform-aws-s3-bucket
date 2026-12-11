@@ -1093,6 +1093,24 @@ data "aws_iam_policy_document" "cloudtrail_log_delivery" {
     resources = [
       "_S3_BUCKET_ARN_",
     ]
+
+    dynamic "condition" {
+      for_each = length(var.cloudtrail_log_delivery_policy_source_arns) != 0 ? [true] : []
+      content {
+        test     = "ArnLike"
+        variable = "aws:SourceArn"
+        values   = var.cloudtrail_log_delivery_policy_source_arns
+      }
+    }
+
+    dynamic "condition" {
+      for_each = length(var.cloudtrail_log_delivery_policy_source_accounts) != 0 ? [true] : []
+      content {
+        test     = "StringEquals"
+        variable = "aws:SourceAccount"
+        values   = var.cloudtrail_log_delivery_policy_source_accounts
+      }
+    }
   }
 
   statement {
@@ -1113,6 +1131,24 @@ data "aws_iam_policy_document" "cloudtrail_log_delivery" {
       values = [
         "bucket-owner-full-control",
       ]
+    }
+
+    dynamic "condition" {
+      for_each = length(var.cloudtrail_log_delivery_policy_source_arns) != 0 ? [true] : []
+      content {
+        test     = "ArnLike"
+        variable = "aws:SourceArn"
+        values   = var.cloudtrail_log_delivery_policy_source_arns
+      }
+    }
+
+    dynamic "condition" {
+      for_each = length(var.cloudtrail_log_delivery_policy_source_accounts) != 0 ? [true] : []
+      content {
+        test     = "StringEquals"
+        variable = "aws:SourceAccount"
+        values   = var.cloudtrail_log_delivery_policy_source_accounts
+      }
     }
   }
 }

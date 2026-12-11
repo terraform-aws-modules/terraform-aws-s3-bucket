@@ -82,6 +82,7 @@ module "log_bucket" {
   access_log_delivery_policy_source_buckets       = [module.s3_bucket.s3_bucket_arn]
   access_log_delivery_policy_source_organizations = ["o-123456"]
   lb_log_delivery_policy_source_organizations     = ["o-123456"]
+  cloudtrail_log_delivery_policy_source_accounts  = [data.aws_caller_identity.current.account_id]
 
   tags = local.tags
 }
